@@ -34,7 +34,7 @@
 | ----------- | ------ | --------- | ------------- |
 | `ProjectName` | String | `cfn-nested` | Stream name prefix (lowercase letters, numbers, hyphens; max 20) |
 | `StreamBaseName` | String | `cfn-nested-stream` | Base name for the stream |
-| `environment` | String | `devl` | Deployment environment (`devl`, `prod`, `test`) |
+| `Environment` | String | `devl` | Deployment environment (`devl`, `prod`, `test`) |
 | `CiSuffix` | String | `""` | Optional CI suffix appended to the stream name |
 | `StreamMode` | String | `ON_DEMAND` | `ON_DEMAND` or `PROVISIONED` |
 | `ShardCount` | Number | `1` | Number of shards (used only when `StreamMode` is `PROVISIONED`) |
@@ -74,7 +74,7 @@ KinesisNestedStack:
     Parameters:
       ProjectName: cfn-nested
       StreamBaseName: cfn-stream
-      environment: !Ref Environment
+      Environment: !Ref Environment
       StreamMode: ON_DEMAND
       KmsKeyId: alias/aws/kinesis
     Tags:

@@ -1,6 +1,6 @@
 {
   "ProjectName": "cfn-nested",
-  "environment": "devl",
+  "Environment": "devl",
   "CiSuffix": "",
   "StreamBaseName": "kinesis-data-stream",
   "StreamMode": "ON_DEMAND",

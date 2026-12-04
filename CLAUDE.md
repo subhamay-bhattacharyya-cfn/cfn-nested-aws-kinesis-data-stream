@@ -92,7 +92,7 @@ Example: `cfn-nested-cfn-stream-123456789012-devl-us-east-1`
 
 Parameters are grouped in the `AWS::CloudFormation::Interface` metadata of `template.yaml`:
 
-- **Naming:** `ProjectName`, `StreamBaseName`, `environment`, `CiSuffix`
+- **Naming:** `ProjectName`, `StreamBaseName`, `Environment`, `CiSuffix`
 - **Capacity:** `StreamMode`, `ShardCount`, `RetentionPeriodHours`
 - **Encryption:** `KmsKeyId`
 
@@ -121,7 +121,7 @@ When adding a parameter, add it to a group and to `ParameterLabels`.
 
 - `ProjectName` (required): Stream name prefix, lowercase letters, numbers and hyphens, max 20 characters
 - `StreamBaseName` (default: `cfn-nested-stream`): Base name component
-- `environment`: Environment label (`devl`, `prod`, `test`)
+- `Environment`: Environment label (`devl`, `prod`, `test`)
 - `CiSuffix`: Optional suffix for CI/CD unique deployments
 - `StreamMode`: `ON_DEMAND` (default) or `PROVISIONED`
 - `ShardCount`: Used only when `StreamMode` is `PROVISIONED`

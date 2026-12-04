@@ -10,7 +10,7 @@ Metadata:
         Parameters:
           - ProjectName
           - StreamBaseName
-          - environment
+          - Environment
           - CiSuffix
       - Label:
           default: "Capacity"
@@ -27,7 +27,7 @@ Metadata:
         default: "Project name"
       StreamBaseName:
         default: "Stream base name"
-      environment:
+      Environment:
         default: "Environment"
       CiSuffix:
         default: "CI suffix"
@@ -59,7 +59,7 @@ Parameters:
     ConstraintDescription: "Stream base name may contain letters, numbers, underscores, periods and hyphens only"
     Description: Base name for the Kinesis stream (account ID, environment, and region will be appended)
 
-  environment:
+  Environment:
     Type: String
     Default: devl
     AllowedValues: 
@@ -120,8 +120,8 @@ Resources:
     Properties:
       Name: !If
         - HasCiSuffix
-        - !Sub '${ProjectName}-${StreamBaseName}-${AWS::AccountId}-${environment}-${AWS::Region}-${CiSuffix}'
-        - !Sub '${ProjectName}-${StreamBaseName}-${AWS::AccountId}-${environment}-${AWS::Region}'
+        - !Sub '${ProjectName}-${StreamBaseName}-${AWS::AccountId}-${Environment}-${AWS::Region}-${CiSuffix}'
+        - !Sub '${ProjectName}-${StreamBaseName}-${AWS::AccountId}-${Environment}-${AWS::Region}'
       RetentionPeriodHours: !Ref RetentionPeriodHours
       StreamModeDetails:
         StreamMode: !Ref StreamMode
