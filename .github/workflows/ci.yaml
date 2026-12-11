@@ -1,10 +1,11 @@
 name: CI Build Workflow
-description: CI Build Workflow for CloudFormation Kinesis Data Stream Stack run by{{ github.actor }}
+description: CI Build Workflow for Kinesis Data Stream run by{{ github.actor }}
 
 on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - feature/**
       - bug/**
     paths:
